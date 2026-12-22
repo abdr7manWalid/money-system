@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Money System</title>
+  <link rel="stylesheet" href="styles.css?v=20261222-1514">
+</head>
+<body>
+  <section id="login-screen" class="login-screen">
+    <header class="top">
+      <p class="eyebrow">Money System</p>
+      <h1>Money System</h1>
+      <p class="lead">Sign in to open expenses and الجمعيات.</p>
+    </header>
+    <main>
+      <form id="login-form" class="form">
+        <label>
+          Username
+          <input name="username" type="text" required autocomplete="username" placeholder="abdo or nado">
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" required autocomplete="current-password">
+        </label>
+        <p class="login-error" id="login-error" hidden>Username or password is incorrect.</p>
+        <button type="submit">Sign in</button>
+      </form>
+    </main>
+  </section>
+
+  <div id="app-shell" hidden>
+  <header class="top">
+    <div class="header-actions">
+      <button type="button" class="users-btn" id="users-button" aria-label="Users" title="Users">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm0 2c-2.7 0-8 1.3-8 4v2h10.1A6.7 6.7 0 0 1 10 17c0-1.5.6-2.8 1.6-3.8C10.5 13.1 9.2 13 8 13Zm8 0c-.4 0-.8 0-1.2.1A5 5 0 0 1 18 17v2h6v-2c0-2.7-5.3-4-8-4Z"/>
+        </svg>
+      </button><button type="button" class="refresh" id="refresh-page" aria-label="Refresh" title="Refresh">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M17.7 6.3A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.8-4.2L13 11h7V4l-2.3 2.3Z"/>
+        </svg>
+      </button>
+    </div>
+    <p class="eyebrow">Money System</p>
+    <h1>Money System</h1>
+    <div class="session-bar">
+      <p class="signed-in-email" id="signed-in-email"></p>
+      <button type="button" class="ghost sign-out" id="sign-out">Sign out</button>
+    </div>
+  </header>
+
+  <div id="users-overlay" class="users-overlay hidden" hidden>
+    <div class="users-panel" role="dialog" aria-modal="true" aria-labelledby="users-title">
+      <div class="users-panel-head">
+        <h2 id="users-title">Users</h2>
+        <button type="button" class="ghost" id="users-close">Close</button>
+      </div>
+      <ul class="users-list">
+        <li>
+          <span class="users-name">abdo</span>
+          <span class="users-password">1234</span>
+        </li>
+        <li>
+          <span class="users-name">nado</span>
+          <span class="users-password">Doku123</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="delete-confirm-overlay" class="users-overlay hidden" hidden>
+    <div class="users-panel" role="dialog" aria-modal="true" aria-labelledby="delete-confirm-text">
+      <p id="delete-confirm-text">are you sure you want to delete this money group?</p>
+      <div class="confirm-actions">
+        <button type="button" id="delete-confirm-yes">Yes</button>
+        <button type="button" class="ghost" id="delete-confirm-no">No</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="summary" aria-label="Summary">
+      <article class="card accent">
+        <p class="label">Monthly obligation</p>
+        <p class="value" id="monthly-total">0 EGP</p>
+        <p class="sub" id="monthly-note">No expenses yet</p>
+      </article>
+      <article class="card">
+        <p class="label">Left in الجمعيات</p>
+        <p class="value" id="collections-left">0 EGP</p>
+        <p class="sub" id="collections-note">No الجمعيات yet</p>
+      </article>
+    </section>
+
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" class="tab active" data-tab="expenses">Expenses</button>
+      <button type="button" class="tab" data-tab="calendar">Calendar</button>
+      <button type="button" class="tab" data-tab="collections">الجمعيات</button>
+      <button type="button" class="tab" data-tab="tricount" id="tricount-tab" hidden>Tricount</button>
+    </nav>
+
+    <section id="expenses" class="panel">
+      <h2>Add an expense</h2>
+      <form id="expense-form" class="form">
+        <label>
+          Person name
+          <input name="person" type="text" required maxlength="60" placeholder="e.g. Ahmed">
+        </label>
+        <label>
+          Description
+          <input name="description" type="text" maxlength="120" placeholder="e.g. School fees">
+        </label>
+        <label>
+          Monthly amount
+          <input name="monthly" type="number" required min="1" step="1" inputmode="decimal" placeholder="2000">
+        </label>
+        <label>
+          Total Amount to be Paid
+          <input name="cap" type="number" required min="1" step="1" inputmode="decimal" placeholder="24000">
+        </label>
+        <button type="submit">Save expense</button>
+      </form>
+
+      <h2>Amount owed to each person</h2>
+      <div id="expense-list" class="list"></div>
+    </section>
+
+    <section id="calendar" class="panel hidden">
+      <h2>Upcoming monthly obligations</h2>
+      <p class="meta">Open a month to see every expense and جمعية tied to it, including paid ones.</p>
+      <div id="calendar-list" class="list"></div>
+      <div id="calendar-month-detail" class="list"></div>
+    </section>
+
+    <section id="collections" class="panel hidden">
+      <h2 id="collection-form-title">Add to الجمعيات</h2>
+      <form id="collection-form" class="form">
+        <input type="hidden" name="collectionId" value="">
+        <label>
+          Name
+          <input name="name" type="text" required maxlength="60" placeholder="e.g. Work group">
+        </label>
+        <label>
+          Remaining months
+          <input name="months" type="number" required min="1" step="1" inputmode="numeric" placeholder="6">
+        </label>
+        <label>
+          Monthly amount
+          <input name="monthly" type="number" required min="1" step="1" inputmode="decimal" placeholder="1000">
+        </label>
+        <label>
+          Last Month to Pay
+          <input name="lastMonth" type="month" required>
+        </label>
+        <button type="submit">Save</button>
+      </form>
+
+      <nav class="collection-tabs" aria-label="الجمعيات views">
+        <button type="button" class="collection-tab active" data-collection-tab="current">Current Money Groups</button>
+        <button type="button" class="collection-tab" data-collection-tab="due">Due Money Groups This Month</button>
+      </nav>
+      <div id="collection-current-panel">
+        <div id="collection-list" class="list"></div>
+      </div>
+      <div id="collection-due-panel" hidden>
+        <div id="collection-due-list" class="list"></div>
+      </div>
+    </section>
+
+    <section id="tricount" class="panel hidden">
+      <h2>Tricount</h2>
+      <nav class="tricount-tabs" aria-label="Tricount views">
+        <button type="button" class="tricount-tab" data-tricount-tab="owed-by-abdelrahman">Walid and Abdelrahman</button>
+        <button type="button" class="tricount-tab" data-tricount-tab="tashteeb">Tashteeb</button>
+      </nav>
+      <div id="tricount-owed-by-abdelrahman" class="tricount-panel" hidden>
+        <h3>Walid and Abdelrahman</h3>
+        <p class="meta">Remaining balance for each category, and who owes whom.</p>
+        <div id="tricount-summary" class="list"></div>
+        <div id="tricount-categories" class="tricount-grid"></div>
+      </div>
+      <div id="tricount-tashteeb" class="tricount-panel" hidden>
+        <h3>Tashteeb</h3>
+        <p class="meta">How much you paid in each category.</p>
+        <div id="tricount-tashteeb-summary" class="list"></div>
+        <div id="tricount-tashteeb-categories" class="tricount-grid"></div>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js?v=20261222-1514"></script>
+  <script src="tricount-data.js?v=20261222-1514"></script>
+  <script src="tricount-tashteeb-data.js?v=20261222-1514"></script>
+  <script src="app.js?v=20261222-1514"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "shareUrl": "https://tricount.com/tUcraXWrUuiiugdPyf",
+  "shareToken": "tUcraXWrUuiiugdPyf",
+  "title": "Walid and Abdelrahman",
+  "categories": [
+    "playstation",
+    "tashteeb"
+  ],
+  "syncSchedule": "weekly",
+  "lastSyncedAt": "2026-12-22T13:03:01.272928+00:00",
+  "sheets": [
+    {
+      "id": "walid-abdelrahman",
+      "title": "Walid and Abdelrahman",
+      "shareUrl": "https://tricount.com/tUcraXWrUuiiugdPyf",
+      "shareToken": "tUcraXWrUuiiugdPyf",
+      "dataFile": "tricount-data.js"
+    },
+    {
+      "id": "tashteeb",
+      "title": "Tashteeb",
+      "shareUrl": "https://tricount.com/tixfsOTWLLTZOaFzDm",
+      "shareToken": "tixfsOTWLLTZOaFzDm",
+      "dataFile": "tricount-tashteeb-data.js",
+      "lastSyncedAt": "2026-12-22T13:10:04.327844+00:00"
+    }
+  ]
+}

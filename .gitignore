@@ -1,0 +1,5 @@
+.firebase/
+scripts/*.log
+scripts/__pycache__/
+tricount_credentials.json
+.money-system/
