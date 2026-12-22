@@ -41,7 +41,20 @@ jobs:
           git add tricount-data.js tricount-tashteeb-data.js tricount-config.json
           if git diff --cached --quiet; then
             echo "No Tricount data changes to commit."
-            exit 0
+          else
+            git commit -m "Update Tricount weekly sync data"
+            git push
           fi
-          git commit -m "Update Tricount weekly sync data"
-          git push
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Deploy to Firebase Hosting
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-service-account.json"
+          npx --yes firebase-tools deploy --only hosting --project money-system-4bfe9 --non-interactive
