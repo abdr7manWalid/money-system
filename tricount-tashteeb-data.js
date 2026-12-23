@@ -21,15 +21,6 @@ window.MONEY_SYSTEM_TRICOUNT_TASHTEEB = {
   ],
   "transactions": [
     {
-      "id": "431ee9e4-84df-4669-9456-b04e1021a216",
-      "date": "2026-12-22",
-      "description": "Test",
-      "amount": 5000,
-      "type": "expense",
-      "category": "asema",
-      "paidBy": "Abdelrahman"
-    },
-    {
       "id": "14be25f3-ac62-4f68-a982-0937cc701830",
       "date": "2026-12-12",
       "description": "6th payment mahmoud",
