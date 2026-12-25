@@ -7,7 +7,7 @@
     "tashteeb"
   ],
   "syncSchedule": "weekly",
-  "lastSyncedAt": "2026-12-24T14:30:18.366430+00:00",
+  "lastSyncedAt": "2026-12-25T14:24:40.823273+00:00",
   "sheets": [
     {
       "id": "walid-abdelrahman",
@@ -22,7 +22,7 @@
       "shareUrl": "https://tricount.com/tixfsOTWLLTZOaFzDm",
       "shareToken": "tixfsOTWLLTZOaFzDm",
       "dataFile": "tricount-tashteeb-data.js",
-      "lastSyncedAt": "2026-12-24T14:30:19.200292+00:00"
+      "lastSyncedAt": "2026-12-25T14:24:41.836642+00:00"
     }
   ]
 }
