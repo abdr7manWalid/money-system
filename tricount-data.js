@@ -18,6 +18,15 @@ window.MONEY_SYSTEM_TRICOUNT = {
   ],
   "transactions": [
     {
+      "id": "8954e8ac-9290-42d3-b156-27c6d11db184",
+      "date": "2027-01-01",
+      "description": "Fitbit (playstation)",
+      "amount": 1700,
+      "type": "transfer",
+      "category": "playstation",
+      "paidBy": "Abdelrahman"
+    },
+    {
       "id": "8c3fe74f-121c-4dc4-99fc-deab607c9af6",
       "date": "2026-12-12",
       "description": "سلفة تشطيب",
