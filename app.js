@@ -777,7 +777,7 @@ function expensesForMonth(stamp) {
   return state.expenses
     .map((expense) => {
       const entry = expenseSchedule(expense).find((item) => item.stamp === stamp);
-      return entry ? { expense, entry } : null;
+      return entry && !entry.paid ? { expense, entry } : null;
     })
     .filter(Boolean);
 }
@@ -919,11 +919,10 @@ function calendarMonths() {
 
   state.expenses.forEach((expense) => {
     expenseSchedule(expense).forEach((payment) => {
-      if (payment.stamp < currentStamp) return;
+      if (payment.stamp < currentStamp || payment.paid) return;
       const current = totals.get(payment.stamp) || { total: 0, plans: 0, paidPlans: 0 };
       current.total += payment.amount;
       current.plans += 1;
-      if (payment.paid) current.paidPlans += 1;
       totals.set(payment.stamp, current);
       if (payment.stamp > lastStamp) lastStamp = payment.stamp;
     });
@@ -993,7 +992,7 @@ function renderCalendarMonthDetail() {
   const groups = collectionsForMonth(selectedCalendarStamp);
   calendarMonthDetail.innerHTML = `
     <h2>${escapeHtml(formatMonthStamp(selectedCalendarStamp))}</h2>
-    <p class="meta">Every expense and جمعية tied to this month, including paid ones.</p>
+    <p class="meta">Every unpaid expense and جمعية tied to this month.</p>
     ${items.map(({ expense, entry }) => `
         <article class="item">
           <header>
@@ -1001,7 +1000,7 @@ function renderCalendarMonthDetail() {
             <strong>${money(entry.amount)}</strong>
           </header>
           ${expense.description ? `<p class="description">${escapeHtml(expense.description)}</p>` : ""}
-          <p class="meta">${entry.paid ? "Paid" : "Unpaid"} · Monthly ${money(entry.amount)} · Remaining ${money(expenseRemaining(expense))}</p>
+          <p class="meta">Monthly ${money(entry.amount)} · Remaining ${money(expenseRemaining(expense))}</p>
         </article>
       `).join("")}
     ${groups.map((collection) => collectionGroupCard(collection)).join("")}
