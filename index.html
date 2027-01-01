@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261222-1552">
+  <link rel="stylesheet" href="styles.css?v=20270101-1748">
 </head>
 <body>
   <section id="login-screen" class="login-screen">
@@ -89,12 +89,17 @@
     <section class="summary" aria-label="Summary">
       <article class="card accent">
         <p class="label">Monthly obligation</p>
-        <p class="value" id="monthly-total">0 EGP</p>
+        <p class="value" id="monthly-total">0</p>
         <p class="sub" id="monthly-note">No expenses yet</p>
       </article>
       <article class="card">
+        <p class="label">Left in expenses</p>
+        <p class="value" id="expenses-left">0</p>
+        <p class="sub" id="expenses-note">No expenses yet</p>
+      </article>
+      <article class="card">
         <p class="label">Left in الجمعيات</p>
-        <p class="value" id="collections-left">0 EGP</p>
+        <p class="value" id="collections-left">0</p>
         <p class="sub" id="collections-note">No الجمعيات yet</p>
       </article>
     </section>
@@ -201,6 +206,6 @@
   <script src="firebase-config.js?v=20261222-1514"></script>
   <script src="tricount-data.js?v=20261222-1514"></script>
   <script src="tricount-tashteeb-data.js?v=20261222-1514"></script>
-  <script src="app.js?v=20261222-1514"></script>
+  <script src="app.js?v=20270101-1748"></script>
 </body>
 </html>

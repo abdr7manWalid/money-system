@@ -16,6 +16,8 @@ let currentUser = null;
 
 const monthlyTotal = document.getElementById("monthly-total");
 const monthlyNote = document.getElementById("monthly-note");
+const expensesLeft = document.getElementById("expenses-left");
+const expensesNote = document.getElementById("expenses-note");
 const collectionsLeft = document.getElementById("collections-left");
 const collectionsNote = document.getElementById("collections-note");
 const expenseList = document.getElementById("expense-list");
@@ -611,6 +613,10 @@ async function startCloud() {
 
 function money(value) {
   return `${Math.round(value).toLocaleString("en-EG")} EGP`;
+}
+
+function summaryAmount(value) {
+  return Math.round(value).toLocaleString("en-EG");
 }
 
 function normalizeCollection(collection) {
@@ -1212,17 +1218,27 @@ function renderTashteebTricount() {
 function render() {
   const dueItems = state.expenses.filter((expense) => expenseDue(expense) > 0);
   const monthly = dueItems.reduce((sum, expense) => sum + expenseDue(expense), 0);
-  monthlyTotal.textContent = money(monthly);
+  monthlyTotal.textContent = summaryAmount(monthly);
   monthlyNote.textContent = dueItems.length
     ? `${dueItems.length} ${dueItems.length === 1 ? "person" : "people"} this month`
     : "No expenses due";
+
+  const openExpenses = state.expenses.filter((expense) => expenseRemaining(expense) > 0);
+  const expensesRemainingTotal = openExpenses.reduce(
+    (sum, expense) => sum + expenseRemaining(expense),
+    0,
+  );
+  expensesLeft.textContent = summaryAmount(expensesRemainingTotal);
+  expensesNote.textContent = openExpenses.length
+    ? `${openExpenses.length} ${openExpenses.length === 1 ? "expense" : "expenses"} still open`
+    : "No open expenses";
 
   const openCollections = state.collections.filter((item) => remainingMonths(item) > 0);
   const left = openCollections.reduce(
     (sum, item) => sum + collectionRemainingAmount(item),
     0,
   );
-  collectionsLeft.textContent = money(left);
+  collectionsLeft.textContent = summaryAmount(left);
   collectionsNote.textContent = openCollections.length
     ? `${openCollections.length} الجمعيات still open`
     : "No open الجمعيات";
